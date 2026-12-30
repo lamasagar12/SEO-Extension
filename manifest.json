@@ -1,0 +1,134 @@
+{
+  "manifest_version": 3,
+  "name": "Waiba SEO Toolbar",
+  "description": "Show keyword ideas and People also ask on Google. Inspect pages, check links, trace redirects and save search results.",
+  "version": "1.2.0",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "scripting",
+    "storage",
+    "webRequest",
+    "webNavigation",
+    "declarativeNetRequestWithHostAccess",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "assets/16.png",
+    "32": "assets/32.png",
+    "48": "assets/48.png",
+    "128": "assets/128.png"
+  },
+  "action": {
+    "default_title": "Open Waiba SEO Toolbar",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/16.png",
+      "32": "assets/32.png",
+      "48": "assets/48.png",
+      "128": "assets/128.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Inspect the current page"
+    },
+    "open-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      },
+      "description": "Open Waiba in the side panel"
+    }
+  },
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; frame-src 'none'; img-src 'self' data: blob: https: http:; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' data: https: http:"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.google.com/search*",
+        "https://*.google.com.np/search*",
+        "https://*.google.co.in/search*",
+        "https://*.google.co.uk/search*",
+        "https://*.google.com.au/search*",
+        "https://*.google.ca/search*",
+        "https://*.google.co.jp/search*",
+        "https://*.google.co.kr/search*",
+        "https://*.google.com.sg/search*",
+        "https://*.google.com.pk/search*",
+        "https://*.google.com.bd/search*",
+        "https://*.google.com.hk/search*",
+        "https://*.google.co.nz/search*",
+        "https://*.google.de/search*",
+        "https://*.google.it/search*",
+        "https://*.google.es/search*",
+        "https://*.google.fr/search*",
+        "https://*.google.nl/search*",
+        "https://*.google.com.br/search*",
+        "https://*.google.com.mx/search*",
+        "https://*.google.ae/search*",
+        "https://*.google.com.sa/search*",
+        "https://*.google.com.qa/search*",
+        "https://*.google.com.my/search*",
+        "https://*.google.com.tr/search*",
+        "https://*.google.com.vn/search*",
+        "https://*.google.co.za/search*",
+        "https://*.google.co.th/search*",
+        "https://*.google.com.ph/search*",
+        "https://*.google.com.tw/search*",
+        "https://*.google.co.id/search*",
+        "https://*.google.com.ar/search*",
+        "https://*.google.at/search*",
+        "https://*.google.be/search*",
+        "https://*.google.ch/search*",
+        "https://*.google.cl/search*",
+        "https://*.google.co.cr/search*",
+        "https://*.google.com.co/search*",
+        "https://*.google.cz/search*",
+        "https://*.google.dk/search*",
+        "https://*.google.fi/search*",
+        "https://*.google.gr/search*",
+        "https://*.google.ie/search*",
+        "https://*.google.co.il/search*",
+        "https://*.google.hu/search*",
+        "https://*.google.no/search*",
+        "https://*.google.pl/search*",
+        "https://*.google.pt/search*",
+        "https://*.google.ro/search*",
+        "https://*.google.se/search*",
+        "https://*.google.lk/search*",
+        "https://*.google.com.ua/search*",
+        "https://*.google.com.ng/search*",
+        "https://*.google.com.eg/search*",
+        "https://*.google.com.pe/search*",
+        "https://*.google.com.kw/search*",
+        "https://*.google.com.bh/search*",
+        "https://*.google.com.om/search*",
+        "https://*.google.com.kh/search*",
+        "https://*.google.com.gh/search*",
+        "https://*.google.co.ke/search*",
+        "https://*.google.com.cy/search*",
+        "https://*.google.com.pr/search*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "regions.js",
+        "search.js",
+        "auto.js"
+      ]
+    }
+  ]
+}

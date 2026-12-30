@@ -1,0 +1,74 @@
+WAIBA SEO TOOLBAR
+Version 1.2.0  •  Desktop Chrome 120 or later
+
+UPDATE FROM 1.1.0 OR 1.0.0
+
+To keep saved lists, copy the extracted files into the EXISTING extension folder, replacing matching files. The manifest.json file must remain in the same location. Go to chrome://extensions and click Reload on the Waiba SEO Toolbar card. Refresh open sites and Google results. Avoid running both versions.
+
+INSTALL
+
+1. Extract the ZIP to a permanent folder on your computer.
+2. Enter chrome://extensions in Chrome’s address bar.
+3. Enable Developer mode. Select Load unpacked.
+4. Pick the extracted folder that contains manifest.json.
+5. Use Chrome’s Extensions menu to pin Waiba SEO Toolbar.
+6. Reload an ordinary website and click the blue W. Chrome blocks extension access on the Chrome Web Store and internal pages.
+
+Keep the extracted folder in place. To update the code in the same folder, use Reload on the extension card and refresh your website. Removing the extension can remove saved lists. Export any URLs you need first.
+
+NEW IN 1.2.0
+
+• Open Schema to see one expandable section for each type. Search for a type or item name, then open an item to read its markup. The number beside each type counts matching items. CSV exports the current selection.
+• JSON-LD graphs, arrays and nested types are split into entries. An item with multiple types appears under each one. Copy preserves the available context and nested properties. Linked nodes can still refer to other items by @id. Microdata and RDFa show the source element.
+• Choose View image on a schema item to inspect a linked image or logo. The Images report lists the page’s image elements. Schema-only images can be viewed from Schema.
+• In Images, open a thumbnail or filename to see a larger preview. Select Fit to switch to actual pixels, use + and − to zoom and drag to pan. Press 0 to fit, use the arrow keys to browse, or press Escape to close. Original opens the image URL. Locate jumps to the image on the page.
+• Each row shows the file format, size and pixel dimensions when available. The viewer also shows the rendered dimensions. Hover over the size to see bytes, or export CSV for exact values. Use Largest first to prioritize large files.
+• Waiba checks up to 40 entries in the initial view. Show more loads the next group. Fetch all checks all images and retries failed requests. Repeat URLs share a result. You can turn off automatic loading in Settings and click individual images instead.
+• A question mark after a format means only the filename is available. Sizes come from image files, reported file lengths or page resource measurements. These can differ from network transfer sizes. Some hosts return another format or block requests. A fallback preview can be taken from the page when permitted. Unavailable sizes stay unknown.
+• Image file previews are limited to 24 MB per file. Embedded data and page blobs have a smaller limit of about 8 MB. Very large or unsupported files may require opening the original URL. Reload the report after dynamic page changes.
+
+GET STARTED
+
+• Open the toolbar with Alt + Shift + S or keep it beside the page with the side panel button or Alt + Shift + W. If a shortcut is already taken, change it at chrome://extensions/shortcuts.
+• Select Words for title, description, dates and other metadata. Click the code icon beside Search preview to compare raw and rendered HTML. The pencil lets you draft a new snippet locally.
+• Choose a finding to see its report. Select a heading, link or image to scroll to it. Highlight marks filtered matches. Use the floating close button to clear marks. Refresh the audit after a page changes.
+• Open Links, select filters, and choose Check status. Only eligible HTTP and HTTPS destinations in the current view are checked. Repeated URLs share a result. The check uses up to four requests at once, with HEAD first and GET for selected failures. Some likely account actions are skipped. Use it only where you have permission to check links.
+• HTTP & redirects shows the current tab’s recorded top-level navigation. Visit the starting URL again after installation to record the whole chain. The icon can show a redirect count, an HTTP error or an active user agent change.
+• In Indexability, select Read robots.txt to evaluate the current path and discover sitemaps. Check individual sitemap URLs on demand. If none were declared, /sitemap.xml is a suggestion.
+• Keyword ideas opens automatically on each Google results page. The panel fits beside results, above a right-hand information panel, or above the results on narrower screens. It follows the page’s light or dark theme. The arrow minimizes it for the current search. A new search opens the keyword list again.
+• Switch to People also ask for questions found on this page. Click a phrase to search in a new tab. Copy a single phrase, copy the active list or use CSV. Use Save URLs for organic links.
+• Select the sliders icon to change country, display language, Google domain, the active URL list or organic result numbers. Defaults are Nepal, English and google.com. The extension Settings page controls the persistent number and keyword defaults.
+• Fewer than four keyword ideas triggers local suggestions. These are marked Suggested and come from the query. Related searches come from links on the page. A title count indicates a phrase found in multiple result titles. Suggestions do not represent measured search demand.
+• Use Saved URLs to create named lists. Add this page, open tabs, Google results or pasted URLs. The bookmark in the header toggles the active page in the selected list.
+• User agent changes the HTTP request header in one tab and reloads it. Reset before moving on. The override ends on tab close or browser restart. It cannot change the IP address, viewport, JavaScript identity or client hints.
+• Export the current view as CSV or download a full page audit as JSON. The latter includes page content, metadata, HTTP details and link results. Treat downloads as private, especially for authenticated pages.
+
+DATA AND PERMISSIONS
+
+The extension uses local code, icons and fonts. No login, API key, tracking or paid service is required. No analytics service receives your audits.
+
+Chrome asks for access to HTTP and HTTPS websites. This is used for reading rendered pages, highlighting elements, observing navigation, checking cross-site links, and showing a toolbar on Google search pages. Restricting access in Chrome may limit these features.
+
+The scripting permission reads the current document and adds visual highlights. webRequest and webNavigation observe the current tab’s redirect path and response metadata. Common sensitive headers, including Set-Cookie, are omitted. declarativeNetRequestWithHostAccess applies a user-selected request header override in the selected tab. sidePanel opens the docked view.
+
+Saved URLs and preferences use local extension storage. Recent navigation paths, response headers, link results and active header profiles use per-tab browser session storage. They are cleared on tab close or browser restart. Site URLs and custom headers can still contain sensitive information.
+
+Public HTML, link, robots and sitemap checks make requests to the selected sites without login cookies. They can disclose your IP to those sites. By default, opening Images requests the listed image files in batches without login cookies or a referrer. Viewing a schema image, using Fetch all or exporting an image CSV can request files too. Social image previews have a separate setting and start off. Searches and external validation buttons open third-party services with your query or page URL.
+
+HOW TO READ THE REPORT
+
+• The page audit covers the main rendered document. Refresh after lazy loading. Closed shadow roots and embedded frame contents may be absent.
+• Noindex and canonical information comes from page tags and captured headers. A status estimate cannot confirm what Google actually indexed. Verify critical pages in Search Console.
+• Empty alt text can be appropriate for decoration. Missing alt attributes are listed separately.
+• Title and description length guides are approximate. Search results can be rewritten or truncated. The word count is an estimate of visible text.
+• A fresh, cookie-free HTML request can differ from the original response. The comparison supports UTF-8 HTML up to 4.5 MB. Script, personalization and server settings can all explain differences. Source downloads contain plain text.
+• HTTP 404 and 410, missing fragments, and server errors are separated from access restrictions and connection failures. Recheck important errors manually. Chrome can hide some redirects and headers. Client redirects depend on Chrome reporting a script or meta refresh.
+• The robots rule check considers Allow and Disallow groups for the selected crawler. Sitemap checks inspect XML signatures and count location entries in the first 2.2 MB. They do not crawl listed pages.
+• Schema parsing checks JSON syntax. The report keeps up to 3 million characters per JSON-LD script, 60,000 per HTML schema element and 6 million across all blocks. Truncated JSON-LD blocks are marked separately. For full eligibility checks use the links to the validators.
+• Performance is measured on the current visit, using available browser timing entries. Missing data, cached resources and background tabs can affect readings.
+• Google results vary by location, personalization and layout. The search controls set query preferences. They do not provide a VPN or guarantee exact rankings. Google’s available data varies. Locally suggested terms are labeled. There are no background keyword lookups.
+• No proprietary domain scores, backlink database, traffic estimates, search volumes or keyword difficulty data are included.
+
+CREDITS
+
+Waiba SEO Toolbar is an independent extension. Inter and Lucide are bundled under the licenses in the assets folder. The source files can be inspected directly. No build step or other software is required.
